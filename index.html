@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Zanib</title>
+    
+    <!-- Sweet Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS Variables --- */
+        :root {
+            --primary-red: #d90429;
+            --soft-red: #ef233c;
+            --bg-color: #fff0f3; /* Light pinkish white */
+            --card-bg: #ffffff;
+            --text-color: #590d22;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(180deg, #ffffff 0%, #ffccd5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* Scroll control karega JS se */
+            position: relative;
+        }
+
+        /* --- Floating Hearts Background (Bht Zada) --- */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart-particle {
+            position: absolute;
+            color: rgba(217, 4, 41, 0.4); /* Red color with opacity */
+            font-size: 24px;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0.8) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- Open Button Screen --- */
+        #openScreen {
+            position: absolute;
+            z-index: 100;
+            text-align: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .gift-btn {
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(217, 4, 41, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 4, 41, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(217, 4, 41, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 4, 41, 0); }
+        }
+
+        .tap-text {
+            margin-top: 15px;
+            color: var(--primary-red);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- Main Sweet Card --- */
+        .card-container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 480px;
+            padding: 20px;
+            opacity: 0; /* Initially hidden */
+            transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Bouncy effect */
+            pointer-events: none; /* Clicks pass through until shown */
+        }
+
+        .card-container.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: all;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 3px solid var(--primary-red);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            text-align: center;
+            color: var(--text-color);
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* Inner Decoration */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 2px dashed var(--soft-red);
+            border-radius: 15px;
+            pointer-events: none;
+        }
+
+        /* Scrollbar styling */
+        .card::-webkit-scrollbar { width: 6px; }
+        .card::-webkit-scrollbar-thumb { background: var(--soft-red); border-radius: 10px; }
+
+        /* --- Typography --- */
+        .header-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            display: block;
+            animation: wiggle 3s infinite ease-in-out;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: var(--primary-red);
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--soft-red);
+            margin-bottom: 25px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .message {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .highlight {
+            color: var(--primary-red);
+            font-weight: 700;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            font-style: italic;
+            color: #888;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        /* --- Responsive Tweaks --- */
+        @media (max-width: 400px) {
+            h1 { font-size: 2.5rem; }
+            .card { padding: 30px 20px; }
+            .header-icon { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Hearts Container -->
+    <div class="heart-bg" id="heartContainer"></div>
+
+    <!-- Initial Open Screen -->
+    <div id="openScreen">
+        <button class="gift-btn" onclick="openCard()">
+            <span>🎁</span> Open Your Wish
+        </button>
+        <p class="tap-text">A special surprise is waiting for you...</p>
+    </div>
+
+    <!-- The Sweet Card -->
+    <div class="card-container" id="cardBox">
+        <div class="card">
+            <span class="header-icon">🎂</span>
+            <h1>Happy Birthday</h1>
+            <h2>Zanib</h2>
+
+            <div class="message">
+                <p>Today is a special day for you, and honestly, it still feels special to me too, because a part of you still lives quietly in my memories. Time has moved on, and so have we, but some moments and feelings never really leave. Zanib, I’m sorry for this… maybe I shouldn’t feel this way anymore, but the truth is, some emotions don’t just fade away no matter how much we try.</p>
+                <br>
+                <p>I know you belong to someone else now, and I truly respect that with all my heart. Life takes us on different paths, and sometimes those paths are not meant to stay together forever. Still, I sincerely pray that whoever you are with gives you the love, care, and happiness you always deserved. You deserve a peaceful heart, a genuine smile, and a life full of beautiful moments.</p>
+                <br>
+                <p>I also pray to Allah that your life is filled with endless happiness, success, and protection from every hardship. May you always find peace in your heart, strength in your difficult times, and joy in the little things that matter the most. May your every wish come true, and may your future be brighter than anything you ever dreamed of.</p>
+                <br>
+                <p>No matter where you are, or who you are with, my only wish is that you stay happy, safe, and surrounded by love. Keep smiling the way you always did, because that smile truly meant a lot. You will always have a place in my prayers, even if life has taken us in different directions.</p>
+            </div>
+
+            <div class="footer">
+                With all sincere prayers.<br>
+                Forever.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Generate Lots of Hearts (Bht Zada)
+        const heartContainer = document.getElementById('heartContainer');
+        const hearts = ['❤️', '💖', '💗', '💓', '✨', '🌸'];
+
+        function createHeart() {
+            const el = document.createElement('div');
+            el.classList.add('heart-particle');
+            el.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+            
+            // Random Positioning
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = Math.random() * 3 + 3 + 's'; // Fast flow
+            el.style.fontSize = Math.random() * 15 + 15 + 'px';
+            
+            heartContainer.appendChild(el);
+            
+            // Cleanup
+            setTimeout(() => { el.remove(); }, 6000);
+        }
+
+        // Interval 100ms means bohot saare hearts ek saath ayenge
+        setInterval(createHeart, 100);
+
+        // 2. Open Card Logic
+        function openCard() {
+            const btnScreen = document.getElementById('openScreen');
+            const cardBox = document.getElementById('cardBox');
+            const body = document.body;
+
+            // Hide button
+            btnScreen.style.opacity = '0';
+            setTimeout(() => {
+                btnScreen.style.display = 'none';
+            }, 500);
+
+            // Show Card
+            cardBox.classList.add('active');
+
+            // Enable scroll on body once card is open (if content is long)
+            setTimeout(() => {
+                body.style.overflow = 'auto'; 
+            }, 800);
+        }
+    </script>
+</body>
+</html>
